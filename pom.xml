@@ -25,6 +25,7 @@
         <selenide.version>7.18.0</selenide.version>
         <cucumber.version>7.34.3</cucumber.version>
         <allure.version>3.2.0</allure.version>
+        <playwright.version>1.65.2</playwright.version>
 
         <!-- Spring Boot gibt eigene (ältere) Versionen vor. Selenide und Cucumber
              brauchen neuere, deshalb werden sie hier überschrieben. -->
@@ -86,6 +87,19 @@
             <scope>test</scope>
         </dependency>
 
+        <!-- Vergleich: klassisches Selenium (Version über selenium.version) und Playwright -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.microsoft.playwright</groupId>
+            <artifactId>playwright</artifactId>
+            <version>${playwright.version}</version>
+            <scope>test</scope>
+        </dependency>
+
         <!-- BDD: Cucumber mit Spring-Integration, gestartet über die JUnit Platform -->
         <dependency>
             <groupId>io.cucumber</groupId>
@@ -136,6 +150,35 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <!-- Für die Tests ohne Spring Boot (*IT): Anwendung vor den Integrationstests
+                     starten und danach wieder stoppen – passiert nur bei "mvn verify" -->
+                <executions>
+                    <execution>
+                        <id>anwendung-starten</id>
+                        <goals>
+                            <goal>start</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>anwendung-stoppen</id>
+                        <goals>
+                            <goal>stop</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- Führt die Integrationstests (*IT) aus; "mvn test" (Surefire) lässt sie aus -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>integration-test</goal>
+                            <goal>verify</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
             <!-- Erzeugt aus target/allure-results den HTML-Bericht: mvn allure:report / mvn allure:serve -->
             <plugin>

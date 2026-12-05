@@ -17,9 +17,10 @@ jobs:
           java-version: '21'
           cache: maven
 
-      # Chrome ist auf den GitHub-Runnern vorinstalliert; headless = ohne sichtbares Fenster
+      # Chrome ist auf den GitHub-Runnern vorinstalliert; headless = ohne sichtbares Fenster.
+      # "verify" = Tests mit Spring Boot (Surefire) + Selenium/Playwright gegen die gestartete Anwendung (Failsafe)
       - name: Tests ausführen
-        run: mvn -B test -Dselenide.headless=true
+        run: mvn -B verify -Dselenide.headless=true -Dheadless=true
 
       # Auch bei roten Tests ausführen – gerade dann braucht man den Bericht
       - name: Allure-Bericht erzeugen
@@ -34,6 +35,7 @@ jobs:
           path: |
             target/cucumber-report.html
             target/surefire-reports/
+            target/failsafe-reports/
             target/selenide-reports/
 
       - name: Allure-Bericht ablegen
