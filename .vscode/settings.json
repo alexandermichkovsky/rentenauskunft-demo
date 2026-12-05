@@ -1,0 +1,7 @@
+{
+  "cucumberautocomplete.steps": ["src/test/java/**/*.java"],
+  "cucumberautocomplete.syncfeatures": "src/test/resources/features/**/*.feature",
+  "cucumberautocomplete.gherkinDefinitionPart": "@(Angenommen|Wenn|Dann|Und|Aber)\\(",
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.compile.nullAnalysis.mode": "disabled"
+}

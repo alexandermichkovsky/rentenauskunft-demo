@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Meine Rente</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 520px; margin: 60px auto; color: #17212F; }
+        .betrag { font-size: 32px; font-weight: 700; color: #0F6E68; }
+    </style>
+</head>
+<body>
+<h1>Meine Rente</h1>
+
+<p>Name: <span data-testid="name" th:text="${rente.name}">Name</span></p>
+<p>Rentennummer: <span data-testid="rentennummer-anzeige" th:text="${rente.rentennummer}">R-000000</span></p>
+<p>Monatlicher Auszahlungsbetrag:</p>
+<p class="betrag" data-testid="auszahlungsbetrag" th:text="${betrag}">0,00 €</p>
+
+<p><a href="/" data-testid="neue-auskunft">Neue Auskunft</a></p>
+</body>
+</html>
