@@ -24,6 +24,7 @@
 
         <selenide.version>7.18.0</selenide.version>
         <cucumber.version>7.34.3</cucumber.version>
+        <allure.version>3.2.0</allure.version>
 
         <!-- Spring Boot gibt eigene (ältere) Versionen vor. Selenide und Cucumber
              brauchen neuere, deshalb werden sie hier überschrieben. -->
@@ -37,6 +38,14 @@
                 <groupId>io.cucumber</groupId>
                 <artifactId>cucumber-bom</artifactId>
                 <version>${cucumber.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- Allure: alle Allure-Module in derselben Version -->
+            <dependency>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-bom</artifactId>
+                <version>${allure.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -98,6 +107,28 @@
             <artifactId>junit-platform-suite</artifactId>
             <scope>test</scope>
         </dependency>
+
+        <!-- Berichte: Allure sammelt Ergebnisse aus JUnit, Cucumber, Selenide und REST Assured -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-cucumber7-jvm</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-selenide</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-rest-assured</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -105,6 +136,16 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+            <!-- Erzeugt aus target/allure-results den HTML-Bericht: mvn allure:report / mvn allure:serve -->
+            <plugin>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-maven</artifactId>
+                <version>${allure.version}</version>
+                <configuration>
+                    <!-- Eine einzige index.html: lässt sich per Doppelklick öffnen, auch nach dem Download aus GitHub -->
+                    <singleFile>true</singleFile>
+                </configuration>
             </plugin>
         </plugins>
     </build>

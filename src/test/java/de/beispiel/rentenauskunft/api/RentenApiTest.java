@@ -1,5 +1,6 @@
 package de.beispiel.rentenauskunft.api;
 
+import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.RestAssured;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -22,6 +23,9 @@ class RentenApiTest {
     @BeforeEach
     void setUp() {
         RestAssured.port = port;
+        // Anfrage und Antwort jedes Aufrufs als Anhang im Allure-Bericht.
+        // replaceFiltersWith statt filters: sonst käme der Filter vor jedem Test erneut dazu.
+        RestAssured.replaceFiltersWith(new AllureRestAssured());
     }
 
     @Test

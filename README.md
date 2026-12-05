@@ -39,6 +39,17 @@ Einzelne Tests lassen sich auch über das Reagenzglas-Symbol (Testing) in VS Cod
 - `target/cucumber-report.html` – Cucumber-Bericht im Browser öffnen
 - `target/surefire-reports/` – JUnit-Ergebnisse
 - `target/selenide-reports/` – Screenshot und HTML der Seite, falls ein GUI-Test fehlschlägt
+- `target/allure-results/` – Rohdaten für den Allure-Bericht (alle Testarten zusammen)
+
+Allure-Bericht nach den Tests erzeugen:
+
+```powershell
+.\mvnw.cmd allure:report    # Bericht bauen: target\site\allure-maven-plugin\index.html per Doppelklick öffnen
+.\mvnw.cmd allure:serve     # Bericht bauen und direkt im Browser öffnen
+```
+
+Beim ersten Aufruf lädt das Plugin Allure (und Node.js) in den Ordner `.allure/` – das dauert einmalig etwas.
+In der Pipeline liegt der fertige Bericht als Artefakt `allure-bericht` am jeweiligen Lauf.
 
 ## Anwendung selbst anschauen
 
@@ -78,5 +89,4 @@ src/test/resources/features/  Gherkin-Szenarien
 
 - Weiteres Szenario: „Neue Auskunft“-Link führt zurück zur Startseite
 - REST-Test als Cucumber-Szenario schreiben (Steps mit REST Assured)
-- Allure-Bericht ergänzen (`allure-selenide`)
 - Datenbank (H2) statt fester Daten, Testdaten per SQL prüfen

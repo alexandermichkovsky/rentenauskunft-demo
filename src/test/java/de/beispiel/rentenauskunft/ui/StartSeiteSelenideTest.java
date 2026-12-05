@@ -1,8 +1,10 @@
 package de.beispiel.rentenauskunft.ui;
 
 import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.logevents.SelenideLogger;
 import de.beispiel.rentenauskunft.pages.MeineRenteSeite;
 import de.beispiel.rentenauskunft.pages.StartSeite;
+import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -30,11 +32,14 @@ class StartSeiteSelenideTest {
     void setUp() {
         Configuration.baseUrl = "http://localhost:" + port;
         Configuration.reportsFolder = "target/selenide-reports";
+        // Jede Selenide-Aktion als Schritt im Allure-Bericht; bei Fehlern Screenshot + Seitenquelltext anhängen
+        SelenideLogger.addListener("AllureSelenide", new AllureSelenide().screenshots(true).savePageSource(true));
     }
 
     @AfterEach
     void tearDown() {
         closeWebDriver();
+        SelenideLogger.removeListener("AllureSelenide");
     }
 
     @Test

@@ -21,6 +21,11 @@ jobs:
       - name: Tests ausführen
         run: mvn -B test -Dselenide.headless=true
 
+      # Auch bei roten Tests ausführen – gerade dann braucht man den Bericht
+      - name: Allure-Bericht erzeugen
+        if: always()
+        run: mvn -B allure:report
+
       - name: Berichte ablegen
         if: always()
         uses: actions/upload-artifact@v4
@@ -30,3 +35,10 @@ jobs:
             target/cucumber-report.html
             target/surefire-reports/
             target/selenide-reports/
+
+      - name: Allure-Bericht ablegen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-bericht
+          path: target/site/allure-maven-plugin/index.html
